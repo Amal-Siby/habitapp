@@ -51,40 +51,52 @@ cd habitapp
 
 ### 3. Configure Environment Variables
 
-> ⚠️ **IMPORTANT FOR EVALUATORS**: If you encounter any issues setting up your own Supabase project, you can use the provided credentials below to test the application immediately.
+> 🔒 **SECURITY NOTE**: This repository does **NOT** contain any secrets or credentials. All sensitive values must be configured locally.
 
-#### Option 1: Use Provided Credentials (Recommended for Quick Testing)
+#### Setting Up Your Environment
 
-The `.env` files are already included in this repository with working credentials. You can use them directly:
+You need to create your own Supabase project and configure the environment variables:
 
-**Backend** - `backend/.env` (already exists):
-```ini
-SUPABASE_URL=https://zbzshqqyoyhikdujsrjg.supabase.co
-SUPABASE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpiemhxcXlveWhpa2R1anNyamciLCJyb2xlIjoiYW5vbiIsImlhdCI6MTczNjY3NjYxMCwiZXhwIjoyMDUyMjUyNjEwfQ.DvNqOSCKnbMwFfvgaqOm7A_WUwakU3s
-SUPABASE_JWT_SECRET=4riKHHtGH9FKw9soUFGicsXTwvEEDatfcHOEu02WGzpfbuIN+byuiB0tsMo25SloXS6O+ZXM4HkvJIrVuhScuw==
-```
+**Step 1: Create a Supabase Project**
+1. Sign up for a free account at [Supabase](https://supabase.com)
+2. Create a new project
+3. Go to **SQL Editor** in your Supabase dashboard
+4. Copy and paste the contents of `schema.sql` from this repository
+5. Click **Run** to create the required tables and security policies
 
-**Frontend** - `frontend/.env` (already exists):
-```ini
-VITE_SUPABASE_URL=https://zbzshqqyoyhikdujsrjg.supabase.co
-VITE_SUPABASE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpiemhxcXlveWhpa2R1anNyamciLCJyb2xlIjoiYW5vbiIsImlhdCI6MTczNjY3NjYxMCwiZXhwIjoyMDUyMjUyNjEwfQ.DvNqOSCKnbMwFfvgaqOm7A_WUwakU3s
-```
+**Step 2: Get Your Credentials**
+1. In your Supabase dashboard, go to **Project Settings** → **API**
+2. Note down the following values:
+   - **Project URL** (e.g., `https://xxxxx.supabase.co`)
+   - **anon/public key** (starts with `eyJ...`)
+   - **JWT Secret** (found under JWT Settings)
 
-✅ **These credentials are ready to use** - No setup required! Just skip to step 4.
+**Step 3: Configure Backend Environment**
+1. Navigate to the `backend/` directory
+2. Copy `.env.example` to `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+3. Open `backend/.env` and fill in your Supabase credentials:
+   ```ini
+   SUPABASE_URL=https://your-project-id.supabase.co
+   SUPABASE_KEY=your_anon_key_here
+   SUPABASE_JWT_SECRET=your_jwt_secret_here
+   ```
 
-#### Option 2: Use Your Own Supabase Project
+**Step 4: Configure Frontend Environment**
+1. Navigate to the `frontend/` directory
+2. Copy `.env.example` to `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+3. Open `frontend/.env` and fill in your Supabase credentials:
+   ```ini
+   VITE_SUPABASE_URL=https://your-project-id.supabase.co
+   VITE_SUPABASE_KEY=your_anon_key_here
+   ```
 
-If you prefer to set up your own database:
-
-1. Create a new Supabase project
-2. Run `schema.sql` in the SQL Editor
-3. Replace the values in `backend/.env` and `frontend/.env` with your credentials
-
-> 💡 **Finding your credentials:**
-> - Go to Supabase Dashboard → **Project Settings** → **API**
-> - `SUPABASE_URL` = Project URL
-> - `SUPABASE_KEY` = anon/public key
-> - `SUPABASE_JWT_SECRET` = JWT Secret (under JWT Settings)
+> ⚠️ **IMPORTANT**: Never commit your `.env` files to version control. They are already listed in `.gitignore`.
 
 ### 4. Install Dependencies
 
