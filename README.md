@@ -13,6 +13,20 @@ A full-stack Daily Habit Tracker with **React (Vite)** frontend and **FastAPI** 
 - 🔐 Secure authentication with Supabase
 - 📱 Responsive design (mobile-friendly)
 
+## 🌟 Bonus Features (Beyond Base Requirements)
+
+This implementation includes several enhancements beyond the core requirements:
+
+- **🎨 Modern UI/UX**: Beautiful dark mode with smooth transitions and visual feedback
+- **🛡️ Double Security Layer**: Both API-level JWT validation AND database Row Level Security (RLS)
+- **🗑️ Habit Management**: Delete individual habits or reset all progress with confirmation dialogs
+- **📱 Fully Responsive**: Mobile-first design that works seamlessly on all devices
+- **⚡ Real-time Updates**: Instant UI updates with optimistic rendering
+- **🔄 State Management**: Clean Context API implementation for global state
+- **🔌 Axios Interceptors**: Automatic JWT token injection in all API requests
+- **📝 Comprehensive Logging**: Debug logs for easy troubleshooting
+- **✨ Visual Polish**: Hover effects, animations, and professional styling
+
 ## 🛠️ Tech Stack
 
 ### Frontend
